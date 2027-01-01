@@ -1,0 +1,7 @@
+body { font-family: system-ui, sans-serif; max-width: 480px; margin: 40px auto; padding: 0 16px; }
+input:not([type]) { margin: 0 8px; padding: 6px; }
+button { margin-right: 6px; padding: 6px 10px; }
+button[aria-pressed='true'] { font-weight: bold; }
+li { margin: 8px 0; }
+li label { margin-right: 12px; }
+[role='alert'] { color: #c00; }
