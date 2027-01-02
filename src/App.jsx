@@ -3,6 +3,7 @@ import {
   createTask, toggleTask, removeTask, filterTasks, countRemaining, loadTasks,
 } from './lib/todo'
 import './lib/firebase'
+import { track } from './lib/analytics'
 
 const FILTERS = [
   ['all', 'Tất cả'],
