@@ -2,12 +2,19 @@ import { useEffect, useState } from 'react'
 import {
   createTask, toggleTask, removeTask, filterTasks, countRemaining, loadTasks,
 } from './lib/todo'
+import './lib/firebase'
 
 const FILTERS = [
   ['all', 'Tất cả'],
   ['active', 'Chưa xong'],
   ['done', 'Đã xong'],
 ]
+
+const showDebug = new URLSearchParams(window.location.search).get('debug') === '1'
+
+function handleTestCrash() {
+  throw new Error('Lỗi thử Crashlytics')
+}
 
 export default function App() {
   const [tasks, setTasks] = useState(loadTasks)
@@ -73,6 +80,7 @@ export default function App() {
         ))}
       </ul>
       <p>Còn {countRemaining(tasks)} việc</p>
+      {showDebug && <button onClick={handleTestCrash}>Gây lỗi thử</button>}
     </main>
   )
 }
